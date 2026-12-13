@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>للذكري ✨🎀 | 𝓑𝓪𝓼𝓴𝓸 & 𝓢𝓪𝓶𝓾𝓻𝓪𝓲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: rgba(23, 32, 53, 0.78);
+      /* ألوان محمود الشبابية */
+      --boy-primary: #38bdf8;
+      --boy-secondary: #6366f1;
+      --boy-glow: rgba(56, 189, 248, 0.25);
+      /* ألوان رانا البناتي */
+      --girl-primary: #f472b6;
+      --girl-secondary: #c084fc;
+      --girl-glow: rgba(244, 114, 182, 0.25);
+      /* ألوان مشتركة متناسقة */
+      --accent: #fb7185;
+      --gold: #fbbf24;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.2), transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.2), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(192, 132, 252, 0.16), transparent 42%);
+    }
+
+    /* ================= شاشة القفل ================= */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #090d16 0%, #1e1b4b 48%, #2e1065 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 28px;
+      padding: 40px 30px;
+      max-width: 430px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      animation: floatUp 0.8s ease;
+    }
+
+    .lock-icon {
+      width: 75px;
+      height: 75px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--boy-primary), var(--girl-primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 10px 25px rgba(192, 132, 252, 0.4);
+    }
+
+    .lock-card h1 {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .lock-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 1.15rem;
+      text-align: center;
+      letter-spacing: 2px;
+      outline: none;
+      transition: 0.3s;
+      margin: 12px 0 15px;
+    }
+
+    .pass-input:focus {
+      border-color: var(--girl-primary);
+      box-shadow: 0 0 15px var(--girl-glow);
+    }
+
+    .btn-unlock {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--boy-primary), var(--girl-primary));
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-unlock:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(244, 114, 182, 0.35);
+    }
+
+    .hint-btn {
+      background: none;
+      border: none;
+      color: var(--gold);
+      margin-top: 15px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .error-msg {
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      min-height: 22px;
+      font-weight: 600;
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* ================= المحتوى الرئيسي ================= */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 25px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 18px 25px;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      background: linear-gradient(to left, var(--girl-primary), var(--boy-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lock-again-btn {
+      background: rgba(251, 113, 133, 0.15);
+      color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      padding: 8px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .lock-again-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* قسم الترحيب والعداد */
+    .hero {
+      text-align: center;
+      padding: 32px 20px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.12), rgba(244, 114, 182, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      margin-bottom: 32px;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 22px;
+      line-height: 1.8;
+    }
+
+    .friendship-counter {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .time-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      padding: 14px 22px;
+      border-radius: 16px;
+      min-width: 100px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--boy-primary), var(--girl-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .time-box small {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* قسم أعياد الميلاد */
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .birthdays-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    /* كارت محمود الشبابي */
+    .bday-card.friend {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .bday-card.friend:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px var(--boy-glow);
+    }
+
+    .bday-card.friend .bday-avatar {
+      border: 3px solid var(--boy-primary);
+      box-shadow: 0 0 15px var(--boy-glow);
+    }
+
+    .bday-card.friend .bday-handle {
+      color: var(--boy-primary);
+    }
+
+    /* كارت رانا البناتي */
+    .bday-card.me {
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.16), rgba(192, 132, 252, 0.16));
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .bday-card.me:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px var(--girl-glow);
+    }
+
+    .bday-card.me .bday-avatar {
+      border: 3px solid var(--girl-primary);
+      box-shadow: 0 0 15px var(--girl-glow);
+    }
+
+    .bday-card.me .bday-handle {
+      color: var(--girl-primary);
+    }
+
+    .bday-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .bday-info h3 {
+      font-size: 1.25rem;
+      margin-bottom: 2px;
+    }
+
+    .bday-handle {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .bday-date {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .bday-countdown {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      background: rgba(15, 23, 42, 0.6);
+      padding: 5px 12px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    /* ================= 1. البطاقات أولاً ================= */
+    .cards-block {
+      margin-bottom: 42px;
+    }
+
+    .category-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .cat-card {
+      padding: 24px 18px;
+      border-radius: 22px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cat-card.together-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(244, 114, 182, 0.18));
+      border-color: rgba(192, 132, 252, 0.35);
+    }
+
+    .cat-card.him-card {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(79, 70, 229, 0.2));
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .cat-card.me-card {
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.2), rgba(192, 132, 252, 0.2));
+      border-color: rgba(244, 114, 182, 0.35);
+    }
+
+    .cat-card:hover, .cat-card.active {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .cat-card.together-card.active {
+      border-color: #c084fc;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(244, 114, 182, 0.32));
+    }
+
+    .cat-card.him-card.active {
+      border-color: var(--boy-primary);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(79, 70, 229, 0.3));
+    }
+
+    .cat-card.me-card.active {
+      border-color: var(--girl-primary);
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.35), rgba(192, 132, 252, 0.3));
+    }
+
+    .cat-emoji {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .cat-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .cat-card span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .gallery-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .add-photo-btn {
+      padding: 10px 20px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--girl-primary), var(--boy-secondary));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(244, 114, 182, 0.3);
+      transition: 0.3s;
+    }
+
+    .add-photo-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .clear-selection-btn {
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    .clear-selection-btn.visible {
+      display: inline-block;
+    }
+
+    /* فورم إضافة صورة جديدة مباشرة */
+    .add-photo-panel {
+      display: none;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(244, 114, 182, 0.4);
+      border-radius: 22px;
+      padding: 25px;
+      margin-bottom: 24px;
+      animation: floatUp 0.4s ease;
+    }
+
+    .add-photo-panel.open {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.8);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--boy-primary);
+    }
+
+    /* شبكة الصور التابعة للبطاقة المختارة */
+    .selected-gallery-box {
+      display: none;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      animation: floatUp 0.4s ease;
+    }
+
+    .selected-gallery-box.open {
+      display: block;
+    }
+
+    .selected-gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 20px;
+    }
+
+    .photo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: 0.35s;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card.cat-him { border-color: rgba(56, 189, 248, 0.35); }
+    .photo-card.cat-me { border-color: rgba(244, 114, 182, 0.35); }
+    .photo-card.cat-together { border-color: rgba(192, 132, 252, 0.35); }
+
+    .photo-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.88);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .cat-him .photo-badge { color: var(--boy-primary); }
+    .cat-me .photo-badge { color: var(--girl-primary); }
+    .cat-together .photo-badge { color: #d8b4fe; }
+
+    .delete-photo-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(244, 63, 94, 0.85);
+      color: #fff;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .photo-caption {
+      padding: 15px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .photo-caption h4 {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 8px;
+    }
+
+    .photo-caption small {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    /* ================= 2. مساحة الكتابة ثانياً ================= */
+    .messages-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      margin-bottom: 40px;
+    }
+
+    .msg-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 25px;
+    }
+
+    .sender-selector {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sender-option {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 15px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .sender-option.active-girl {
+      border-color: var(--girl-primary);
+      background: rgba(244, 114, 182, 0.18);
+      color: #fbcfe8;
+    }
+
+    .sender-option.active-boy {
+      border-color: var(--boy-primary);
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+    }
+
+    .msg-input-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .msg-textarea {
+      flex: 1;
+      min-width: 240px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      font-size: 0.98rem;
+      resize: vertical;
+      min-height: 60px;
+      outline: none;
+    }
+
+    .msg-textarea:focus {
+      border-color: var(--girl-primary);
+    }
+
+    .send-msg-btn {
+      padding: 0 26px;
+      min-height: 54px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--boy-primary), var(--girl-primary));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .send-msg-btn:hover {
+      transform: scale(1.03);
+    }
+
+    .messages-wall {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-left: 6px;
+    }
+
+    .msg-bubble {
+      padding: 16px 20px;
+      border-radius: 18px;
+      position: relative;
+      animation: floatUp 0.4s ease;
+    }
+
+    .msg-bubble.from-girl {
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.18), rgba(192, 132, 252, 0.14));
+      border-right: 4px solid var(--girl-primary);
+    }
+
+    .msg-bubble.from-boy {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.14));
+      border-right: 4px solid var(--boy-primary);
+    }
+
+    .msg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+    }
+
+    .msg-author {
+      font-weight: 800;
+    }
+
+    .from-girl .msg-author { color: var(--girl-primary); }
+    .from-boy .msg-author { color: var(--boy-primary); }
+
+    .msg-time {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .msg-text {
+      line-height: 1.8;
+      font-size: 1rem;
+      white-space: pre-line;
+    }
+
+    /* ================= 3. الرسالة السرية ثالثاً ================= */
+    .secret-letter-box {
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.15), rgba(56, 189, 248, 0.15));
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      border-radius: 24px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .envelope-btn {
+      background: linear-gradient(135deg, var(--girl-primary), var(--boy-secondary));
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    .envelope-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .letter-content {
+      display: none;
+      margin-top: 22px;
+      padding: 22px;
+      background: rgba(15, 23, 42, 0.88);
+      border-radius: 16px;
+      line-height: 2;
+      font-size: 1.05rem;
+      text-align: right;
+      border-right: 4px solid var(--gold);
+      animation: floatUp 0.5s ease;
+    }
+
+    /* نافذة تكبير الصورة */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      max-width: 700px;
+      width: 100%;
+      background: #1e293b;
+      border-radius: 20px;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-content img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #090d16;
+    }
+
+    .modal-text {
+      padding: 18px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= شاشة القفل السرية ================= -->
+  <div id="lock-screen">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h1>ممنوع للكل! 🚫✨</h1>
+      <p>المكان ده مخصص لشخصين وبس.. اكتب الباسورد السري عشان تدخل</p>
+      <p>حبيت المحتوى يكون عشوائي.🤡🎀</p>
+      <input type="password" id="password-input" class="pass-input" placeholder="••/••" />
+      <button class="btn-unlock" onclick="checkPassword()">افتح الذكريات ✨</button>
+      <div class="error-msg" id="error-msg"></div>
+      <button class="hint-btn" onclick="showHint()">نسيت الباسورد؟ دوس هنا للتلميح</button>
+    </div>
+  </div>
+
+  <!-- ================= المحتوى الرئيسي ================= -->
+  <div class="container">
+    <header>
+      <div class="logo">✨ 𝓑𝓪𝓼𝓴𝓸 & 𝓢𝓪𝓶𝓾𝓻𝓪𝓲 🎀</div>
+      <button class="lock-again-btn" onclick="lockSite()">اقفل الموقع 🔒</button>
+    </header>
+
+    <!-- قسم الترحيب والعداد -->
+    <section class="hero">
+      <h2 id="hero-title">أهلاً يا أحلى بيست فريند 💙🌸</h2>
+      <p>المكان ده معمول مخصوص عشان يجمع أحلى صورنا ولحظاتنا وتواريخنا اللي مستحيل تتنسي مهما عدى الوقت ✨</p>
+      <div class="friendship-counter">
+        <div class="time-box"><span id="days">0</span><small>يوم</small></div>
+        <div class="time-box"><span id="hours">0</span><small>ساعة</small></div>
+        <div class="time-box"><span id="minutes">0</span><small>دقيقة</small></div>
+        <div class="time-box"><span id="seconds">0</span><small>ثانية</small></div>
+      </div>
+    </section>
+
+    <!-- قسم تواريخ الميلاد -->
+    <h2 class="section-title">🎂 تواريخ ميلادنا</h2>
+    <div class="birthdays-grid">
+      <!-- كارت محمود -->
+      <div class="bday-card friend">
+        <img src="s.f.jpeg" onerror="this.src='https://placehold.co/200x200/38bdf8/ffffff?text=Samurai'" alt="صورة محمود" class="bday-avatar">
+        <div class="bday-info">
+          <h3 id="friend-name">Mahmoud</h3>
+          <div class="bday-handle" id="friend-handle">𝓢𝓪𝓶𝓾𝓻𝓪𝓲 👑</div>
+          <div class="bday-date" id="friend-bday-text">14 أغسطس 2005</div>
+          <div class="bday-countdown" id="friend-bday-left">جاري الحساب...</div>
+        </div>
+      </div>
+
+      <!-- كارت رانا -->
+      <div class="bday-card me">
+        <img src="r.f.jpeg" onerror="this.src='https://placehold.co/200x200/f472b6/ffffff?text=Basko'" alt="صورة رانا" class="bday-avatar">
+        <div class="bday-info">
+          <h3 id="my-name">Rana</h3>
+          <div class="bday-handle" id="my-handle">𝓑𝓪𝓼𝓴𝓸 🎀</div>
+          <div class="bday-date" id="my-bday-text">24 سبتمبر 2003</div>
+          <div class="bday-countdown" id="my-bday-left">جاري الحساب...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 1. البطاقات أولاً ================= -->
+    <section class="cards-block">
+      <div class="gallery-toolbar">
+        <h2 class="section-title" style="margin-bottom: 0;">📂 بطاقات الذكريات</h2>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="clear-selection-btn" id="clear-selection-btn" onclick="closeSelectedGallery()">إخفاء الصور ✕</button>
+          <button class="add-photo-btn" onclick="toggleAddPanel()">➕ إضافة صورة جديدة</button>
+        </div>
+      </div>
+
+      <!-- فورم إضافة صورة جديدة مباشرة -->
+      <div class="add-photo-panel" id="add-photo-panel">
+        <h3 style="margin-bottom: 5px;">✨ ضيف صورة جديدة في أي قسم</h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem;">اختار الصورة واكتب تفاصيلها وهتظهر في البطاقة اللي هتختارها</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>اختار الصورة من جهازك 🖼️</label>
+            <input type="file" id="new-photo-file" accept="image/*" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>تتحط في أي بطاقة؟ 📂</label>
+            <select id="new-photo-cat" class="form-control">
+              <option value="together">صورنا سوا 🤍✨</option>
+              <option value="him">صور 𝓢𝓪𝓶𝓾𝓻𝓪𝓲 👑🔥</option>
+              <option value="me">صور 𝓑𝓪𝓼𝓴𝓸 🎀🌸</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>تاريخ الذكرى 📅</label>
+            <input type="text" id="new-photo-date" placeholder="مثال: 13/12/2026" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>النبذة أو المعلومة ✍️</label>
+            <input type="text" id="new-photo-title" placeholder="اكتب حكاية الصورة هنا..." class="form-control">
+          </div>
+        </div>
+        <div style="margin-top: 16px; display: flex; gap: 10px;">
+          <button class="add-photo-btn" onclick="addNewPhoto()">حفظ الصورة 💾</button>
+          <button class="clear-selection-btn visible" onclick="toggleAddPanel()">إلغاء</button>
+        </div>
+      </div>
+
+      <!-- البطاقات الثلاث -->
+      <div class="category-cards">
+        <div class="cat-card together-card" id="card-together" onclick="openCategoryGallery('together')">
+          <span class="cat-emoji">🤍✨</span>
+          <h3>صورنا سوا</h3>
+          <span id="count-together">9 صور • دوس لعرضها</span>
+        </div>
+
+        <div class="cat-card him-card" id="card-him" onclick="openCategoryGallery('him')">
+          <span class="cat-emoji">👑🔥</span>
+          <h3>صور 𝓢𝓪𝓶𝓾𝓻𝓪𝓲</h3>
+          <span id="count-him">6 صور • دوس لعرضها</span>
+        </div>
+
+        <div class="cat-card me-card" id="card-me" onclick="openCategoryGallery('me')">
+          <span class="cat-emoji">🎀🌸</span>
+          <h3>صور 𝓑𝓪𝓼𝓴𝓸</h3>
+          <span id="count-me">5 صور • دوس لعرضها</span>
+        </div>
+      </div>
+
+      <!-- الصور التابعة للبطاقة اللي تم الضغط عليها -->
+      <div class="selected-gallery-box" id="selected-gallery-box">
+        <div class="selected-gallery-header">
+          <h3 id="selected-gallery-title">📸 الصور</h3>
+          <span id="selected-gallery-count" style="color: var(--text-muted); font-size: 0.9rem;"></span>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 2. مساحة الكتابة ثانياً ================= -->
+    <section class="messages-section">
+      <h2 class="section-title" style="margin-bottom: 8px;">💬 مساحة الكتابة ورسائلنا</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px;">أي كلام نكتبه لبعض هنا بيفضل محفوظ بالتاريخ والوقت واسم اللي كتبه ✨</p>
+
+      <div class="msg-form">
+        <div class="sender-selector">
+          <button type="button" class="sender-option active-girl" id="select-basko" onclick="selectSender('basko')">أنا 𝓑𝓪𝓼𝓴𝓸 🎀</button>
+          <button type="button" class="sender-option" id="select-samurai" onclick="selectSender('samurai')">أنا 𝓢𝓪𝓶𝓾𝓻𝓪𝓲 👑</button>
+        </div>
+        <div class="msg-input-row">
+          <textarea id="msg-input" class="msg-textarea" placeholder="اكتب رسالة أو ذكرى حلوة تفضل محفوظة هنا... ✍️"></textarea>
+          <button type="button" class="send-msg-btn" onclick="addMessage()">حفظ الرسالة 💌</button>
+        </div>
+      </div>
+
+      <div class="messages-wall" id="messages-wall"></div>
+    </section>
+
+    <!-- ================= 3. الرسالة السرية ثالثاً ================= -->
+    <section class="secret-letter-box">
+      <h3>💌 رسالة سرية ليك</h3>
+      <p style="color: var(--text-muted); margin-top: 6px;">كلام طالع من القلب ميعرفوش غيرنا..</p>
+      <button class="envelope-btn" onclick="toggleLetter()">افتح الرسالة ✉️</button>
+      <div class="letter-content" id="letter-content">
+        بصراحة مش عارفة أبدأ منين، بس وجودك في حياتي فرق معايا بطرق مش بتتحكي. وسط زحمة الأيام والناس اللي بتيجي وتروح، بقيت إنت الشخص اللي لما بكلمه بحس إن الدنيا هديت، وإن في ضهر يسند من غير حسابات ولا تكلف. ضحكتك، وقفاتك، وكلامك اللي دايماً في وقته.. حاجات صغيرة في شكلها بس كبيرة أوي عندي. ربنا يخليك ليا دايماً، ويفضل مكانك ثابت ومحفوظ مهما عدى بينا الزمن 💙✨
+      </div>
+    </section>
+  </div>
+
+  <!-- نافذة تكبير الصورة -->
+  <div class="modal" id="photo-modal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-modal" onclick="document.getElementById('photo-modal').classList.remove('open')">✕</button>
+      <img id="modal-img" src="" alt="">
+      <div class="modal-text">
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc" style="color: var(--text-muted); margin-top: 5px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ⚙️ إعدادات الموقع
+    // =========================================================================
+    const CONFIG = {
+      secretPassword: "10/12",
+      passwordHint: "يومنا المميز 👀",
+
+      myName: "Rana",
+      myHandle: "𝓑𝓪𝓼𝓴𝓸 🎀",
+      myBirthday: "2003-09-24",
+      myBirthdayDisplay: "24 سبتمبر 2003",
+
+      friendName: "Mahmoud",
+      friendHandle: "𝓢𝓪𝓶𝓾𝓻𝓪𝓲 👑",
+      friendBirthday: "2005-08-14",
+      friendBirthdayDisplay: "14 أغسطس 2005",
+
+      friendshipStart: "2025-04-09"
+    };
+
+    // =========================================================================
+    // 🖼️ الصور الأساسية بإيموجي متناسق
+    // =========================================================================
+    const DEFAULT_PHOTOS = [
+      // --------- صورنا سوا (together) ---------
+      { src: "s.t.g.jpeg", category: "together", badge: "صورنا سوا 🤍✨", title: "كنا فى الزمالك 🌉✨", date: "10/12/2026" },
+      { src: "s.t.g.2.jpeg", category: "together", badge: "صورنا سوا 🤍✨", title: "صورة عشوائية بعد ما عصبتك 😂🤦‍♀️", date: "10/12/2026" },
+      { src: "s.t.g.3.jpeg", category: "together", badge: "صورنا سوا 🤍✨", title: "الصورة الاقرب ل قلبى وحطاها بروفايل للفون عندى من حلاوتها 😋💖", date: "10/12/2026" },
+      { src: "s.t.g.4.jpeg", category: "together", badge: "صورنا سوا 🤍✨", title: "كنا بنتمشى سوا 🚶‍♀️🚶‍♂️✨", date: "10/12/2026" },
+      { src: "s.t.g.5.jpeg", category: "together", badge: "صورنا سوا 🤍✨", title: "بنتمشى ورايقين 🌤️💫", date: "10/12/2026" },
+      { src: "s.t.g.6.jpeg", category: "together", badge: "صورنا سوا 🤍✨", title: "اول ما وصلنا وكان فى كمية راحة كبيرة اوى محستهاش قبل كدا 🥰🤍", date: "10/12/2026" },
+      { src: "s.t.g.7.jpeg", category: "together", badge: "صورنا سوا 🤍✨", title: "واحنا مروحين بعد يوم حلو اوى 😍✨", date: "10/12/2026" },
+      { src: "s.t.g.8.jpeg", category: "together", badge: "صورنا سوا 🤍✨", title: "اخيرا اتصورنا صورة عدلة بق 😂❤️📸", date: "10/12/2026" },
+      { src: "s.t.g.9.jpeg", category: "together", badge: "صورنا سوا 🤍✨", title: "سيد كبدة وربعين شيش وراك 😂 بجد تسلم ايدك ع العزومة والاكل 👀🍗", date: "10/12/2026" },
+
+      // --------- صور محمود 𝓢𝓪𝓶𝓾𝓻𝓪𝓲 (him) ---------
+      { src: "s1.jpeg", category: "him", badge: "𝓢𝓪𝓶𝓾𝓻𝓪𝓲 👑", title: "لما روحت تدى الفلوس ل مامتك 🤍✨", date: "11/12/2026" },
+      { src: "s2.jpeg", category: "him", badge: "𝓢𝓪𝓶𝓾𝓻𝓪𝓲 👑", title: "فى الزمالك 🌉🔥", date: "19/11/2026" },
+      { src: "s3.jpeg", category: "him", badge: "𝓢𝓪𝓶𝓾𝓻𝓪𝓲 👑", title: "كنت زعلانة من كلام احدهم ونتا قولتلى اتصورت معاكى بصى 🥺💙", date: "4/12/2026" },
+      { src: "s4.jpeg", category: "him", badge: "𝓢𝓪𝓶𝓾𝓻𝓪𝓲 👑", title: "كنت ف بورتو السخنة يوم صد رد تبع الشغل 🌊☀️", date: "16/6/2026" },
+      { src: "s5.jpeg", category: "him", badge: "𝓢𝓪𝓶𝓾𝓻𝓪𝓲 👑", title: "كنت فى المصيف مع اهلك ولما قولتلك ابعتلى صور بتحبها بعتها 🏖️📸", date: "12/12/2026" },
+      { src: "s6.jpeg", category: "him", badge: "𝓢𝓪𝓶𝓾𝓻𝓪𝓲 👑", title: "كنت راجع من الشغل وبتقولى بصى ملامحى الفترة دى 😅💼", date: "21/9/2026" },
+
+      // --------- صور رانا 𝓑𝓪𝓼𝓴𝓸 (me) ---------
+      { src: "r1.jpeg", category: "me", badge: "𝓑𝓪𝓼𝓴𝓸 🎀", title: "لما كنت معاك فى الزمالك 🌸✨", date: "10/12/2026" },
+      { src: "r6.jpeg", category: "me", badge: "𝓑𝓪𝓼𝓴𝓸 🎀", title: "كنت رايحة وسط البلد اخر النهار 🌇👜", date: "10/6/2025" },
+      { src: "r4.jpeg", category: "me", badge: "𝓑𝓪𝓼𝓴𝓸 🎀", title: "اول يوم تدريب الحسابات فى المستشفى 🏥💻", date: "16/8/2026" },
+      { src: "r5.jpeg", category: "me", badge: "𝓑𝓪𝓼𝓴𝓸 🎀", title: "كنت بعمل لوك ميكب وظبط معايا واول مرة عيونى تطلع بالحلويات دى 😂🥱💄", date: "26/1/2026" },
+      { src: "r2.jpeg", category: "me", badge: "𝓑𝓪𝓼𝓴𝓸 🎀", title: "كنت معاك فى الزمالك 🥰🎀", date: "10/12/2026" }
+    ];
+
+    let customPhotos = JSON.parse(localStorage.getItem("bestie_custom_photos") || "[]");
+    let activeCategory = null;
+
+    function getAllPhotos() {
+      return [...customPhotos, ...DEFAULT_PHOTOS];
+    }
+
+    // =========================================================================
+    // 🔐 دوال الباسورد والقفل
+    // =========================================================================
+    function checkPassword() {
+      const input = document.getElementById("password-input").value.trim();
+      const errorMsg = document.getElementById("error-msg");
+      const lockCard = document.getElementById("lock-card");
+
+      if (input === CONFIG.secretPassword) {
+        document.getElementById("lock-screen").classList.add("unlocked");
+        sessionStorage.setItem("bestie_unlocked", "true");
+        errorMsg.textContent = "";
+      } else {
+        errorMsg.style.color = "#fb7185";
+        errorMsg.textContent = "❌ الباسورد غلط! حاول تاني";
+        lockCard.classList.remove("shake");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("shake");
+      }
+    }
+
+    document.getElementById("password-input").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkPassword();
+    });
+
+    function showHint() {
+      document.getElementById("error-msg").style.color = "#fbbf24";
+      document.getElementById("error-msg").textContent = "💡 تلميح: " + CONFIG.passwordHint;
+    }
+
+    function lockSite() {
+      sessionStorage.removeItem("bestie_unlocked");
+      document.getElementById("password-input").value = "";
+      document.getElementById("lock-screen").classList.remove("unlocked");
+    }
+
+    if (sessionStorage.getItem("bestie_unlocked") === "true") {
+      document.getElementById("lock-screen").classList.add("unlocked");
+    }
+
+    // =========================================================================
+    // ⏳ حساب العداد وأعياد الميلاد
+    // =========================================================================
+    function updateTimers() {
+      const start = new Date(CONFIG.friendshipStart).getTime();
+      const now = new Date().getTime();
+      const diff = now - start;
+
+      if (diff > 0) {
+        document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("hours").textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        document.getElementById("minutes").textContent = Math.floor((diff / 1000 / 60) % 60);
+        document.getElementById("seconds").textContent = Math.floor((diff / 1000) % 60);
+      }
+    }
+
+    function getDaysUntilBirthday(bdayString) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const bday = new Date(bdayString);
+      let nextBday = new Date(today.getFullYear(), bday.getMonth(), bday.getDate());
+      if (nextBday < today) {
+        nextBday.setFullYear(today.getFullYear() + 1);
+      }
+      const daysLeft = Math.ceil((nextBday - today) / (1000 * 60 * 60 * 24));
+      return daysLeft === 0 ? "🎉 النهاردة عيد الميلاد!" : `باقي ${daysLeft} يوم على عيد الميلاد 🎈`;
+    }
+
+    document.getElementById("hero-title").textContent = `أهلاً يا ${CONFIG.friendName} 💙🌸`;
+    document.getElementById("friend-name").textContent = CONFIG.friendName;
+    document.getElementById("friend-handle").textContent = CONFIG.friendHandle;
+    document.getElementById("friend-bday-text").textContent = CONFIG.friendBirthdayDisplay;
+    document.getElementById("friend-bday-left").textContent = getDaysUntilBirthday(CONFIG.friendBirthday);
+
+    document.getElementById("my-name").textContent = CONFIG.myName;
+    document.getElementById("my-handle").textContent = CONFIG.myHandle;
+    document.getElementById("my-bday-text").textContent = CONFIG.myBirthdayDisplay;
+    document.getElementById("my-bday-left").textContent = getDaysUntilBirthday(CONFIG.myBirthday);
+
+    setInterval(updateTimers, 1000);
+    updateTimers();
+
+    // =========================================================================
+    // 🖼️ عرض الصور عند الضغط على البطاقة وإضافة صور مباشرة
+    // =========================================================================
+    const CATEGORY_META = {
+      together: { title: "🤍✨ صورنا سوا", badge: "صورنا سوا 🤍✨" },
+      him: { title: "👑🔥 صور 𝓢𝓪𝓶𝓾𝓻𝓪𝓲", badge: "𝓢𝓪𝓶𝓾𝓻𝓪𝓲 👑" },
+      me: { title: "🎀🌸 صور 𝓑𝓪𝓼𝓴𝓸", badge: "𝓑𝓪𝓼𝓴𝓸 🎀" }
+    };
+
+    function updateCounts() {
+      const all = getAllPhotos();
+      const togetherCount = all.filter(p => p.category === "together").length;
+      const himCount = all.filter(p => p.category === "him").length;
+      const meCount = all.filter(p => p.category === "me").length;
+
+      document.getElementById("count-together").textContent = `${togetherCount} صور `;
+      document.getElementById("count-him").textContent = `${himCount} صور  `;
+      document.getElementById("count-me").textContent = `${meCount} صور   `;
+    }
+
+    function openCategoryGallery(category) {
+      if (activeCategory === category) {
+        closeSelectedGallery();
+        return;
+      }
+
+      activeCategory = category;
+      document.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
+      document.getElementById(`card-${category}`).classList.add("active");
+      document.getElementById("clear-selection-btn").classList.add("visible");
+
+      const box = document.getElementById("selected-gallery-box");
+      const grid = document.getElementById("gallery-grid");
+      const filtered = getAllPhotos().filter(p => p.category === category);
+
+      document.getElementById("selected-gallery-title").textContent = CATEGORY_META[category].title;
+      document.getElementById("selected-gallery-count").textContent = `عدد الصور: ${filtered.length}`;
+
+      grid.innerHTML = "";
+      filtered.forEach(photo => {
+        const card = document.createElement("div");
+        card.className = `photo-card cat-${photo.category}`;
+        const deleteBtn = photo.isCustom
+          ? `<button class="delete-photo-btn" title="حذف الصورة" onclick="deleteCustomPhoto(event, ${photo.id})">✕</button>`
+          : "";
+
+        card.innerHTML = `
+          ${deleteBtn}
+          <span class="photo-badge">${photo.badge}</span>
+          <img src="${photo.src}" onerror="this.src='https://placehold.co/400x300/1e293b/f472b6?text=صورة+ذكرى'" alt="${photo.title}">
+          <div class="photo-caption">
+            <h4>${photo.title}</h4>
+            <small>📅 ${photo.date}</small>
+          </div>
+        `;
+        card.onclick = () => openModal(photo);
+        grid.appendChild(card);
+      });
+
+      box.classList.add("open");
+    }
+
+    function closeSelectedGallery() {
+      activeCategory = null;
+      document.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
+      document.getElementById("selected-gallery-box").classList.remove("open");
+      document.getElementById("clear-selection-btn").classList.remove("visible");
+    }
+
+    function toggleAddPanel() {
+      document.getElementById("add-photo-panel").classList.toggle("open");
+    }
+
+    function addNewPhoto() {
+      const fileInput = document.getElementById("new-photo-file");
+      const category = document.getElementById("new-photo-cat").value;
+      const date = document.getElementById("new-photo-date").value.trim() || new Date().toLocaleDateString("ar-EG");
+      const title = document.getElementById("new-photo-title").value.trim() || "ذكرى جديدة جميلة ✨";
+
+      if (!fileInput.files || !fileInput.files[0]) {
+        alert("اختار صورة الأول من جهازك 📸");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const newPhoto = {
+          id: Date.now(),
+          isCustom: true,
+          src: e.target.result,
+          category: category,
+          badge: CATEGORY_META[category].badge,
+          title: title,
+          date: date
+        };
+
+        customPhotos.unshift(newPhoto);
+        try {
+          localStorage.setItem("bestie_custom_photos", JSON.stringify(customPhotos));
+        } catch (err) {
+          alert("مساحة التخزين في المتصفح اتملت، جرب صورة بحجم أصغر.");
+          customPhotos.shift();
+          return;
+        }
+
+        fileInput.value = "";
+        document.getElementById("new-photo-date").value = "";
+        document.getElementById("new-photo-title").value = "";
+        toggleAddPanel();
+        updateCounts();
+
+        if (activeCategory === category) {
+          activeCategory = null;
+        }
+        openCategoryGallery(category);
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    }
+
+    function deleteCustomPhoto(e, id) {
+      e.stopPropagation();
+      if (confirm("متأكد إنك عايز تمسح الصورة دي؟")) {
+        customPhotos = customPhotos.filter(p => p.id !== id);
+        localStorage.setItem("bestie_custom_photos", JSON.stringify(customPhotos));
+        updateCounts();
+        const catToRefresh = activeCategory;
+        activeCategory = null;
+        if (catToRefresh) openCategoryGallery(catToRefresh);
+      }
+    }
+
+    // =========================================================================
+    // 💬 مساحة الكتابة ورسائلنا
+    // =========================================================================
+    let currentSender = "basko";
+    let savedMessages = JSON.parse(localStorage.getItem("bestie_messages") || "[]");
+
+    if (savedMessages.length === 0) {
+      savedMessages = [
+        {
+          sender: "basko",
+          author: "𝓑𝓪𝓼𝓴𝓸 🎀",
+          text: "أول رسالة في مساحتنا الخاصة.. ربنا يديم وجودك في حياتي دايماً يا أحلى بيست فريند 💙✨",
+          time: "10/12/2026 - 10:00 م"
+        }
+      ];
+      localStorage.setItem("bestie_messages", JSON.stringify(savedMessages));
+    }
+
+    function selectSender(who) {
+      currentSender = who;
+      document.getElementById("select-basko").className = who === "basko" ? "sender-option active-girl" : "sender-option";
+      document.getElementById("select-samurai").className = who === "samurai" ? "sender-option active-boy" : "sender-option";
+    }
+
+    function addMessage() {
+      const input = document.getElementById("msg-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("ar-EG");
+      const timeStr = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+
+      const newMsg = {
+        sender: currentSender,
+        author: currentSender === "basko" ? "𝓑𝓪𝓼𝓴𝓸 🎀" : "𝓢𝓪𝓶𝓾𝓻𝓪𝓲 👑",
+        text: text,
+        time: `${dateStr} - ${timeStr}`
+      };
+
+      savedMessages.unshift(newMsg);
+      localStorage.setItem("bestie_messages", JSON.stringify(savedMessages));
+      input.value = "";
+      renderMessages();
+    }
+
+    function renderMessages() {
+      const wall = document.getElementById("messages-wall");
+      wall.innerHTML = "";
+
+      savedMessages.forEach(msg => {
+        const div = document.createElement("div");
+        div.className = `msg-bubble ${msg.sender === "basko" ? "from-girl" : "from-boy"}`;
+        div.innerHTML = `
+          <div class="msg-header">
+            <span class="msg-author">${msg.author}</span>
+            <span class="msg-time">🕒 ${msg.time}</span>
+          </div>
+          <div class="msg-text">${msg.text}</div>
+        `;
+        wall.appendChild(div);
+      });
+    }
+
+    // =========================================================================
+    // 🔍 نافذة تكبير الصورة والرسالة السرية
+    // =========================================================================
+    function openModal(photo) {
+      document.getElementById("modal-img").src = photo.src;
+      document.getElementById("modal-title").textContent = photo.title;
+      document.getElementById("modal-desc").textContent = "📅 " + photo.date;
+      document.getElementById("photo-modal").classList.add("open");
+    }
+
+    function closeModal(e) {
+      if (e.target.id === "photo-modal") {
+        document.getElementById("photo-modal").classList.remove("open");
+      }
+    }
+
+    function toggleLetter() {
+      const letter = document.getElementById("letter-content");
+      letter.style.display = letter.style.display === "block" ? "none" : "block";
+    }
+
+    updateCounts();
+    renderMessages();
+  </script>
+</body>
+</html>
